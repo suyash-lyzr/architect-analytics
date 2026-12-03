@@ -1875,6 +1875,109 @@
         font-style: italic;
         color: var(--rose);
       }
+      /* Info icon + tooltip */
+      .ms-info-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        margin-left: 10px;
+        vertical-align: middle;
+      }
+      .ms-info-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.2);
+        color: rgba(255,255,255,.6);
+        font-size: 11px;
+        font-family: serif;
+        font-style: italic;
+        font-weight: 700;
+        cursor: default;
+        line-height: 1;
+        transition: background .2s, color .2s;
+        flex-shrink: 0;
+      }
+      .ms-info-btn:hover { background: rgba(255,255,255,.22); color: #fff; }
+      .ms-tooltip {
+        position: absolute;
+        bottom: calc(100% + 10px);
+        left: 50%;
+        transform: translateX(-50%);
+        background: #1a1210;
+        border: 1px solid rgba(255,255,255,.14);
+        border-radius: 12px;
+        padding: 14px 16px;
+        min-width: 240px;
+        max-width: 300px;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateX(-50%) translateY(4px);
+        transition: opacity .18s, transform .18s;
+        z-index: 200;
+        box-shadow: 0 8px 32px rgba(0,0,0,.5);
+      }
+      .ms-info-wrap:hover .ms-tooltip {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      .ms-tooltip-title {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,.4);
+        margin-bottom: 10px;
+      }
+      .ms-tooltip-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        font-size: 12px;
+        color: rgba(255,255,255,.75);
+        padding: 3px 0;
+        line-height: 1.4;
+      }
+      .ms-tooltip-row .lbl { color: rgba(255,255,255,.45); flex-shrink: 0; }
+      .ms-tooltip-row .val {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 600;
+        color: #fff;
+        white-space: nowrap;
+      }
+      .ms-tooltip-divider {
+        border: none;
+        border-top: 1px solid rgba(255,255,255,.1);
+        margin: 8px 0;
+      }
+      .ms-tooltip-row.total .lbl { color: rgba(255,255,255,.65); font-weight: 700; }
+      .ms-tooltip-row.total .val { color: var(--rose); font-size: 14px; }
+      /* caret */
+      .ms-tooltip::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 6px solid transparent;
+        border-top-color: rgba(255,255,255,.14);
+      }
+      .ms-tooltip::before {
+        content: '';
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 50%;
+        transform: translateX(-50%);
+        border: 5px solid transparent;
+        border-top-color: #1a1210;
+        z-index: 1;
+      }
       /* month dots */
       .ms-dots {
         display: flex;
@@ -2031,7 +2134,25 @@
             <div class="ms-big-card-icon">◎</div>
             <div class="ms-big-card-body">
               <div class="ms-big-card-label">MRR · Monthly Recurring Revenue</div>
-              <div class="ms-big-card-val" id="ms-mrr">$238</div>
+              <div style="display:flex;align-items:center;gap:0">
+                <div class="ms-big-card-val" id="ms-mrr">$238</div>
+                <div class="ms-info-wrap">
+                  <span class="ms-info-btn">i</span>
+                  <div class="ms-tooltip" id="ms-mrr-tooltip">
+                    <div class="ms-tooltip-title">MRR Calculation</div>
+                    <div id="ms-mrr-breakdown"></div>
+                    <hr class="ms-tooltip-divider">
+                    <div class="ms-tooltip-row total">
+                      <span class="lbl">Total MRR</span>
+                      <span class="val" id="ms-mrr-ttotal">$238.33</span>
+                    </div>
+                    <div class="ms-tooltip-row total" style="margin-top:4px">
+                      <span class="lbl">ARR (MRR × 12)</span>
+                      <span class="val" id="ms-arr-ttotal">$2,860</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <div class="ms-big-card-note" id="ms-mrr-note">As of end of this month</div>
             </div>
           </div>
@@ -2039,7 +2160,21 @@
             <div class="ms-big-card-icon">◈</div>
             <div class="ms-big-card-body">
               <div class="ms-big-card-label">ARR · Annualized Recurring Revenue</div>
-              <div class="ms-big-card-val" id="ms-arr">$2,860</div>
+              <div style="display:flex;align-items:center;gap:0">
+                <div class="ms-big-card-val" id="ms-arr">$2,860</div>
+                <div class="ms-info-wrap">
+                  <span class="ms-info-btn">i</span>
+                  <div class="ms-tooltip" id="ms-arr-tooltip">
+                    <div class="ms-tooltip-title">ARR Calculation</div>
+                    <div id="ms-arr-breakdown"></div>
+                    <hr class="ms-tooltip-divider">
+                    <div class="ms-tooltip-row total">
+                      <span class="lbl">MRR × 12</span>
+                      <span class="val" id="ms-arr-ttotal2">$2,860</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
               <div class="ms-big-card-note" id="ms-arr-note">MRR × 12</div>
             </div>
           </div>
@@ -5131,6 +5266,45 @@ Cancelled subs use Stripe's exact <code>Ended At</code> and
           $("ms-arr").textContent = fmt(ARR[i]);
           $("ms-mrr-note").textContent = "End of " + MS_MONTHS[i].split("·")[1].trim();
           $("ms-arr-note").textContent = "MRR × 12  ·  " + MS_MONTHS[i].split("·")[1].trim();
+
+          // Build MRR tooltip breakdown
+          const [t20, t40, t200, t420] = TIERS[i];
+          const components = [
+            { label: t20 + " × $20/mo",        value: t20 * 20,       show: t20 > 0 },
+            { label: t40 + " × $40/mo",        value: t40 * 40,       show: t40 > 0 },
+            { label: t200 + " × $200/yr ÷ 12", value: t200 * 200 / 12, show: t200 > 0 },
+            { label: t420 + " × $420/yr ÷ 12", value: t420 * 420 / 12, show: t420 > 0 },
+          ];
+          const mrrBreakdownHTML = components
+            .filter(c => c.show)
+            .map(c => `<div class="ms-tooltip-row">
+              <span class="lbl">${c.label}</span>
+              <span class="val">$${c.value.toFixed(2)}</span>
+            </div>`)
+            .join("") || '<div class="ms-tooltip-row"><span class="lbl">No active subscriptions</span><span class="val">$0</span></div>';
+
+          $("ms-mrr-breakdown").innerHTML = mrrBreakdownHTML;
+          const mrrExact = components.reduce((s, c) => s + c.value, 0);
+          $("ms-mrr-ttotal").textContent = "$" + mrrExact.toFixed(2);
+          $("ms-arr-ttotal").textContent = "$" + Math.round(mrrExact * 12).toLocaleString();
+
+          // ARR tooltip breakdown
+          const arrBreakdownHTML = components
+            .filter(c => c.show)
+            .map(c => {
+              const annual = c.label.includes('/yr')
+                ? `${c.label.split('×')[0].trim()} × ${c.label.split('×')[1].replace('÷ 12','').trim()}`
+                : `${c.label} × 12`;
+              const annualVal = c.value * 12;
+              return `<div class="ms-tooltip-row">
+                <span class="lbl">${annual}</span>
+                <span class="val">$${Math.round(annualVal).toLocaleString()}</span>
+              </div>`;
+            })
+            .join("") || '<div class="ms-tooltip-row"><span class="lbl">No active subscriptions</span><span class="val">$0</span></div>';
+
+          $("ms-arr-breakdown").innerHTML = arrBreakdownHTML;
+          $("ms-arr-ttotal2").textContent = "$" + Math.round(mrrExact * 12).toLocaleString();
 
           // Tier counts
           const [t20, t40, t200, t420] = TIERS[i];
