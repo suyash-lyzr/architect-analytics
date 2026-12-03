@@ -5306,8 +5306,7 @@ Cancelled subs use Stripe's exact <code>Ended At</code> and
           $("ms-arr-breakdown").innerHTML = arrBreakdownHTML;
           $("ms-arr-ttotal2").textContent = "$" + Math.round(mrrExact * 12).toLocaleString();
 
-          // Tier counts
-          const [t20, t40, t200, t420] = TIERS[i];
+          // Tier counts (t20/t40/t200/t420 already declared above)
           $("ms-t20").textContent  = t20;
           $("ms-t40").textContent  = t40;
           $("ms-t200").textContent = t200;
