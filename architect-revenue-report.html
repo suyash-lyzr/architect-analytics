@@ -1631,6 +1631,272 @@
       .gb-lbl span { display: block; font-size: 8.5px; font-weight: 500; color: var(--muted); margin-top: 1px; letter-spacing: .02em; }
       @media (max-width:900px) { .growth-grid { grid-template-columns: 1fr; } }
 
+      /* ── MONTHLY SNAPSHOT ─────────────────────────────────────────── */
+      .ms-section {
+        background: var(--deeper);
+        color: #fff;
+        padding: 56px 0 72px;
+        border-bottom: 1px solid rgba(255,255,255,.06);
+      }
+      .ms-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 36px;
+      }
+      .ms-header-left { display: flex; flex-direction: column; gap: 6px; }
+      .ms-nav {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 40px;
+        overflow: hidden;
+      }
+      .ms-btn {
+        background: none;
+        border: none;
+        color: rgba(255,255,255,.7);
+        font-size: 16px;
+        cursor: pointer;
+        padding: 10px 18px;
+        transition: background .2s, color .2s;
+        line-height: 1;
+      }
+      .ms-btn:hover { background: rgba(255,255,255,.12); color: #fff; }
+      .ms-btn:disabled { opacity: .25; cursor: default; }
+      .ms-title {
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 500;
+        font-style: italic;
+        color: #fff;
+        padding: 0 4px;
+        min-width: 190px;
+        text-align: center;
+        letter-spacing: .01em;
+      }
+      /* Stat tiles row */
+      .ms-tiles {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .ms-tile {
+        background: rgba(255,255,255,.06);
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: var(--rL);
+        padding: 22px 20px 20px;
+        transition: background .2s;
+      }
+      .ms-tile:hover { background: rgba(255,255,255,.09); }
+      .ms-tile-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,.45);
+        margin-bottom: 10px;
+      }
+      .ms-tile-val {
+        font-family: var(--font-display);
+        font-size: 32px;
+        font-weight: 500;
+        font-style: italic;
+        color: #fff;
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+      .ms-tile-val.accent { color: var(--rose); }
+      .ms-tile-note {
+        font-size: 11px;
+        color: rgba(255,255,255,.4);
+        letter-spacing: .02em;
+      }
+      /* MRR / ARR row */
+      .ms-mrr-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .ms-big-card {
+        background: rgba(107,76,76,.35);
+        border: 1px solid rgba(107,76,76,.5);
+        border-radius: var(--rL);
+        padding: 26px 24px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .ms-big-card-icon {
+        font-size: 28px;
+        opacity: .6;
+        flex-shrink: 0;
+      }
+      .ms-big-card-body { flex: 1; min-width: 0; }
+      .ms-big-card-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,.45);
+        margin-bottom: 6px;
+      }
+      .ms-big-card-val {
+        font-family: var(--font-display);
+        font-size: 40px;
+        font-weight: 500;
+        font-style: italic;
+        color: #fff;
+        line-height: 1;
+      }
+      .ms-big-card-note {
+        font-size: 11px;
+        color: rgba(255,255,255,.4);
+        margin-top: 4px;
+      }
+      /* Bottom row: active breakdown + topup breakdown */
+      .ms-bottom-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 0;
+      }
+      .ms-panel {
+        background: rgba(255,255,255,.04);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: var(--rL);
+        padding: 22px 20px;
+      }
+      .ms-panel-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,.45);
+        margin-bottom: 16px;
+      }
+      .ms-tier-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .ms-tier-chip {
+        background: rgba(255,255,255,.07);
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: 10px;
+        padding: 12px 10px 10px;
+        text-align: center;
+      }
+      .ms-tier-chip-price {
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-style: italic;
+        font-weight: 600;
+        color: var(--rose);
+        line-height: 1;
+      }
+      .ms-tier-chip-cycle {
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,.35);
+        margin-bottom: 8px;
+      }
+      .ms-tier-chip-count {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-style: italic;
+        font-weight: 500;
+        color: #fff;
+        line-height: 1;
+      }
+      .ms-tier-chip-lbl {
+        font-size: 9px;
+        color: rgba(255,255,255,.35);
+        margin-top: 2px;
+      }
+      .ms-topup-denom-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .ms-topup-denom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .ms-topup-denom-label {
+        font-size: 12px;
+        color: rgba(255,255,255,.55);
+        min-width: 60px;
+      }
+      .ms-topup-denom-bar-wrap {
+        flex: 1;
+        height: 6px;
+        background: rgba(255,255,255,.08);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .ms-topup-denom-bar {
+        height: 100%;
+        background: var(--rose);
+        border-radius: 3px;
+        transition: width .4s var(--out);
+      }
+      .ms-topup-denom-val {
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-style: italic;
+        font-weight: 600;
+        color: #fff;
+        min-width: 52px;
+        text-align: right;
+      }
+      .ms-topup-total {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255,255,255,.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .ms-topup-total-label { font-size: 11px; color: rgba(255,255,255,.4); }
+      .ms-topup-total-val {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-style: italic;
+        color: var(--rose);
+      }
+      /* month dots */
+      .ms-dots {
+        display: flex;
+        gap: 5px;
+        justify-content: center;
+        margin-top: 20px;
+      }
+      .ms-dot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.2);
+        cursor: pointer;
+        transition: background .2s, transform .2s;
+      }
+      .ms-dot.active { background: var(--rose); transform: scale(1.3); }
+      @media (max-width: 900px) {
+        .ms-tiles { grid-template-columns: repeat(2,1fr); }
+        .ms-mrr-row { grid-template-columns: 1fr; }
+        .ms-bottom-row { grid-template-columns: 1fr; }
+        .ms-tier-row { grid-template-columns: repeat(2,1fr); }
+      }
+
       </style>
   </head>
   <body>
@@ -1715,6 +1981,136 @@
             ><span class="hm-note">Live subscriptions today</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- MONTHLY SNAPSHOT -->
+    <section class="ms-section" id="monthly-snapshot">
+      <div class="wrap">
+        <div class="ms-header">
+          <div class="ms-header-left">
+            <span class="eyebrow light">Monthly Snapshot</span>
+            <p style="font-size:12px;color:rgba(255,255,255,.4);margin:0;max-width:340px;line-height:1.5;">
+              Select any month to view its key metrics at a glance.
+            </p>
+          </div>
+          <div class="ms-nav">
+            <button class="ms-btn" id="ms-prev">&#8592;</button>
+            <div class="ms-title" id="ms-title">Month 10 · Nov 1–30</div>
+            <button class="ms-btn" id="ms-next">&#8594;</button>
+          </div>
+        </div>
+
+        <!-- Row 1: 4 stat tiles -->
+        <div class="ms-tiles">
+          <div class="ms-tile">
+            <div class="ms-tile-label">New Subscriptions</div>
+            <div class="ms-tile-val" id="ms-newsubs">0</div>
+            <div class="ms-tile-note">Added this month</div>
+          </div>
+          <div class="ms-tile">
+            <div class="ms-tile-label">Active at End of Month</div>
+            <div class="ms-tile-val accent" id="ms-active">9</div>
+            <div class="ms-tile-note">Paying subscribers</div>
+          </div>
+          <div class="ms-tile">
+            <div class="ms-tile-label">Revenue</div>
+            <div class="ms-tile-val" id="ms-revenue">$40</div>
+            <div class="ms-tile-note">Subscription charges</div>
+          </div>
+          <div class="ms-tile">
+            <div class="ms-tile-label">Top-up Purchases</div>
+            <div class="ms-tile-val" id="ms-topups">$0</div>
+            <div class="ms-tile-note">One-time credits</div>
+          </div>
+        </div>
+
+        <!-- Row 2: MRR + ARR -->
+        <div class="ms-mrr-row">
+          <div class="ms-big-card">
+            <div class="ms-big-card-icon">◎</div>
+            <div class="ms-big-card-body">
+              <div class="ms-big-card-label">MRR · Monthly Recurring Revenue</div>
+              <div class="ms-big-card-val" id="ms-mrr">$238</div>
+              <div class="ms-big-card-note" id="ms-mrr-note">As of end of this month</div>
+            </div>
+          </div>
+          <div class="ms-big-card">
+            <div class="ms-big-card-icon">◈</div>
+            <div class="ms-big-card-body">
+              <div class="ms-big-card-label">ARR · Annualized Recurring Revenue</div>
+              <div class="ms-big-card-val" id="ms-arr">$2,860</div>
+              <div class="ms-big-card-note" id="ms-arr-note">MRR × 12</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Active breakdown + Topup breakdown -->
+        <div class="ms-bottom-row">
+          <div class="ms-panel">
+            <div class="ms-panel-label">Active subscriptions · end of month · by plan</div>
+            <div class="ms-tier-row">
+              <div class="ms-tier-chip">
+                <div class="ms-tier-chip-price">$20</div>
+                <div class="ms-tier-chip-cycle">Monthly</div>
+                <div class="ms-tier-chip-count" id="ms-t20">3</div>
+                <div class="ms-tier-chip-lbl">subs</div>
+              </div>
+              <div class="ms-tier-chip">
+                <div class="ms-tier-chip-price">$40</div>
+                <div class="ms-tier-chip-cycle">Monthly</div>
+                <div class="ms-tier-chip-count" id="ms-t40">1</div>
+                <div class="ms-tier-chip-lbl">subs</div>
+              </div>
+              <div class="ms-tier-chip">
+                <div class="ms-tier-chip-price">$200</div>
+                <div class="ms-tier-chip-cycle">Yearly</div>
+                <div class="ms-tier-chip-count" id="ms-t200">2</div>
+                <div class="ms-tier-chip-lbl">subs</div>
+              </div>
+              <div class="ms-tier-chip">
+                <div class="ms-tier-chip-price">$420</div>
+                <div class="ms-tier-chip-cycle">Yearly</div>
+                <div class="ms-tier-chip-count" id="ms-t420">3</div>
+                <div class="ms-tier-chip-lbl">subs</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ms-panel">
+            <div class="ms-panel-label">Top-up purchases · this month · by pack</div>
+            <div class="ms-topup-denom-row">
+              <div class="ms-topup-denom">
+                <span class="ms-topup-denom-label">$25 pack</span>
+                <div class="ms-topup-denom-bar-wrap">
+                  <div class="ms-topup-denom-bar" id="ms-tp25bar" style="width:0%"></div>
+                </div>
+                <span class="ms-topup-denom-val" id="ms-tp25">$0</span>
+              </div>
+              <div class="ms-topup-denom">
+                <span class="ms-topup-denom-label">$50 pack</span>
+                <div class="ms-topup-denom-bar-wrap">
+                  <div class="ms-topup-denom-bar" id="ms-tp50bar" style="width:0%"></div>
+                </div>
+                <span class="ms-topup-denom-val" id="ms-tp50">$0</span>
+              </div>
+              <div class="ms-topup-denom">
+                <span class="ms-topup-denom-label">$100 pack</span>
+                <div class="ms-topup-denom-bar-wrap">
+                  <div class="ms-topup-denom-bar" id="ms-tp100bar" style="width:0%"></div>
+                </div>
+                <span class="ms-topup-denom-val" id="ms-tp100">$0</span>
+              </div>
+            </div>
+            <div class="ms-topup-total">
+              <span class="ms-topup-total-label">Total top-up revenue this month</span>
+              <span class="ms-topup-total-val" id="ms-topup-total-val">$0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Month dots -->
+        <div class="ms-dots" id="ms-dots"></div>
       </div>
     </section>
 
@@ -4661,6 +5057,126 @@ Cancelled subs use Stripe's exact <code>Ended At</code> and
           },
         },
       });
+
+      // ── MONTHLY SNAPSHOT WIDGET ───────────────────────────────────────
+      (function () {
+        // All data arrays indexed by month (0=Feb, 1=Mar … 9=Nov)
+        const MS_MONTHS = [
+          "Month 1 · Feb 16–28",
+          "Month 2 · Mar 1–31",
+          "Month 3 · Apr 1–30",
+          "Month 4 · May 1–31",
+          "Month 5 · Jun 1–30",
+          "Month 6 · Jul 1–31",
+          "Month 7 · Aug 1–31",
+          "Month 8 · Sep 1–30",
+          "Month 9 · Oct 1–31",
+          "Month 10 · Nov 1–30",
+        ];
+
+        // New subscriptions added each month
+        const NEW_SUBS   = [15, 30, 8, 7, 26, 20, 3, 0, 0, 0];
+        // Active paying subscribers at end of each month (corrected plan IDs)
+        const ACTIVE_EOM = [14, 33, 16, 17, 30, 33, 16, 14, 11, 9];
+        // Subscription revenue each month ($)
+        const REVENUE    = [670, 3885, 1060, 1235, 1520, 835, 475, 100, 140, 40];
+        // Top-up revenue each month ($)
+        const TOPUPS     = [150, 1525, 700, 775, 1300, 375, 175, 0, 0, 0];
+        // MRR at end of each month ($) — corrected plan IDs
+        const MRR        = [560, 1078.33, 498.33, 538.33, 1098.33, 1138.33, 478.33, 438.33, 318.33, 238.33];
+        // ARR at end of each month ($)
+        const ARR        = [6720, 12940, 5980, 6460, 13180, 13660, 5740, 5260, 3820, 2860];
+
+        // Active subscription breakdown per month: [m20, m40, y200, y420]
+        const TIERS = [
+          [0, 14, 0, 0],   // Feb
+          [5, 21, 2, 3],   // Mar  (+ 2 other plans not shown)
+          [4,  7, 2, 3],   // Apr
+          [4,  8, 2, 3],   // May
+          [2, 23, 2, 3],   // Jun
+          [6, 22, 2, 3],   // Jul
+          [5,  6, 2, 3],   // Aug
+          [3,  6, 2, 3],   // Sep
+          [3,  3, 2, 3],   // Oct
+          [3,  1, 2, 3],   // Nov
+        ];
+
+        // Top-up denomination breakdown per month: [amt25, amt50, amt100]
+        // (Partial data: pre-Sep from historical records; Sep-Nov from Stripe export)
+        const TOPUP_DENOM = [
+          [75,  50,  25],   // Feb
+          [575, 450, 500],  // Mar
+          [125, 275, 300],  // Apr
+          [125, 300, 350],  // May
+          [325, 475, 500],  // Jun
+          [150, 125, 100],  // Jul
+          [75,  50,  50],   // Aug
+          [0,   0,   0],    // Sep
+          [0,   0,   0],    // Oct
+          [0,   0,   0],    // Nov
+        ];
+
+        let idx = MS_MONTHS.length - 1; // default: latest month
+
+        const $ = (id) => document.getElementById(id);
+        const fmt = (n) => "$" + Math.round(n).toLocaleString();
+
+        function render(i) {
+          $("ms-title").textContent = MS_MONTHS[i];
+          $("ms-newsubs").textContent = NEW_SUBS[i];
+          $("ms-active").textContent = ACTIVE_EOM[i];
+          $("ms-revenue").textContent = fmt(REVENUE[i]);
+          $("ms-topups").textContent = fmt(TOPUPS[i]);
+          $("ms-mrr").textContent = fmt(MRR[i]);
+          $("ms-arr").textContent = fmt(ARR[i]);
+          $("ms-mrr-note").textContent = "End of " + MS_MONTHS[i].split("·")[1].trim();
+          $("ms-arr-note").textContent = "MRR × 12  ·  " + MS_MONTHS[i].split("·")[1].trim();
+
+          // Tier counts
+          const [t20, t40, t200, t420] = TIERS[i];
+          $("ms-t20").textContent  = t20;
+          $("ms-t40").textContent  = t40;
+          $("ms-t200").textContent = t200;
+          $("ms-t420").textContent = t420;
+
+          // Top-up denom bars
+          const [d25, d50, d100] = TOPUP_DENOM[i];
+          const topupMax = Math.max(...TOPUP_DENOM.map(d => Math.max(...d)), 1);
+          const pct = (v) => ((v / topupMax) * 100).toFixed(1) + "%";
+          $("ms-tp25").textContent  = fmt(d25);
+          $("ms-tp50").textContent  = fmt(d50);
+          $("ms-tp100").textContent = fmt(d100);
+          $("ms-tp25bar").style.width  = pct(d25);
+          $("ms-tp50bar").style.width  = pct(d50);
+          $("ms-tp100bar").style.width = pct(d100);
+          $("ms-topup-total-val").textContent = fmt(TOPUPS[i]);
+
+          // Prev/Next buttons
+          $("ms-prev").disabled = (i === 0);
+          $("ms-next").disabled = (i === MS_MONTHS.length - 1);
+
+          // Dots
+          document.querySelectorAll(".ms-dot").forEach((d, j) => {
+            d.classList.toggle("active", j === i);
+          });
+        }
+
+        // Build dots
+        const dotsEl = $("ms-dots");
+        MS_MONTHS.forEach((_, j) => {
+          const dot = document.createElement("div");
+          dot.className = "ms-dot" + (j === idx ? " active" : "");
+          dot.title = MS_MONTHS[j];
+          dot.addEventListener("click", () => { idx = j; render(idx); });
+          dotsEl.appendChild(dot);
+        });
+
+        $("ms-prev").addEventListener("click", () => { if (idx > 0) { idx--; render(idx); } });
+        $("ms-next").addEventListener("click", () => { if (idx < MS_MONTHS.length - 1) { idx++; render(idx); } });
+
+        render(idx);
+      })();
+
     </script>
   </body>
 </html>
