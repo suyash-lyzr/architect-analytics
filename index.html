@@ -1647,6 +1647,16 @@
         margin-bottom: 36px;
       }
       .ms-header-left { display: flex; flex-direction: column; gap: 6px; }
+      .ms-heading {
+        font-family: var(--font-body);
+        font-size: 34px;
+        font-weight: 700;
+        font-style: normal;
+        color: #fff;
+        margin: 0;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
       .ms-nav {
         display: flex;
         align-items: center;
@@ -2036,10 +2046,7 @@
       <div class="wrap">
         <div class="ms-header">
           <div class="ms-header-left">
-            <span class="eyebrow light">Monthly Snapshot</span>
-            <p style="font-size:12px;color:rgba(255,255,255,.4);margin:0;max-width:340px;line-height:1.5;">
-              Select any month to view its key metrics at a glance.
-            </p>
+            <h2 class="ms-heading" id="ms-heading">November 2026 Month snapshot</h2>
           </div>
           <div class="ms-nav">
             <button class="ms-btn" id="ms-prev">&#8592;</button>
@@ -5208,6 +5215,18 @@ Cancelled subs use Stripe's exact <code>Ended At</code> and
           "Month 9 · Oct 1–31",
           "Month 10 · Nov 1–30",
         ];
+        const MS_HEADINGS = [
+          "February 2026 Month snapshot",
+          "March 2026 Month snapshot",
+          "April 2026 Month snapshot",
+          "May 2026 Month snapshot",
+          "June 2026 Month snapshot",
+          "July 2026 Month snapshot",
+          "August 2026 Month snapshot",
+          "September 2026 Month snapshot",
+          "October 2026 Month snapshot",
+          "November 2026 Month snapshot",
+        ];
 
         // New subscriptions added each month
         const NEW_SUBS   = [15, 30, 8, 7, 26, 20, 3, 0, 0, 0];
@@ -5258,6 +5277,7 @@ Cancelled subs use Stripe's exact <code>Ended At</code> and
 
         function render(i) {
           $("ms-title").textContent = MS_MONTHS[i];
+          $("ms-heading").textContent = MS_HEADINGS[i];
           $("ms-newsubs").textContent = NEW_SUBS[i];
           $("ms-active").textContent = ACTIVE_EOM[i];
           $("ms-revenue").textContent = fmt(REVENUE[i]);
